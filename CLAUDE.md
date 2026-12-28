@@ -11,7 +11,7 @@ Statusvisning («Eg er tilgjengeleg» osv.) for ein iPad utanfor kontoret. Stati
 ## Køyring
 
 - Ingen bygg eller avhengigheiter. Opne `index.html` og `innstillingar.html` direkte, eller server mappa, t.d. `python3 -m http.server`
-- Deploy: push til `main` trigger `.github/workflows/static.yml` (GitHub Pages). Workflowen publiserer heile repoet (`path: '.'`), så alt som ligg i repoet er offentleg. Pages er i GitHub sett opp med kjelde «frå grein» (`main`, mappe `/`), så ei eiga køyring av «pages build and deployment» går òg ved push (sjekka 2026-12-14)
+- Deploy: push til `main` trigger `.github/workflows/static.yml` (GitHub Pages). Workflowen publiserer heile repoet (`path: '.'`), så alt som ligg i repoet er offentleg. Pages er i GitHub sett opp med kjelde «frå grein» (`main`, mappe `/`), så ei eiga køyring av «pages build and deployment» går òg ved push (sjekka 2026-12-28)
 - Det finst ingen testar
 
 ## Struktur
@@ -36,7 +36,7 @@ Statusvisning («Eg er tilgjengeleg» osv.) for ein iPad utanfor kontoret. Stati
 - Bruk git med små, tydelege commits, og aldri push direkte til `main`. Bruk eiga grein og PR
 - Trygg .gitignore, ingen hemmelegheiter eller tokens i repoet
 - Sikkerheit: sjå gjennom `git diff --cached` etter nøklar, tokens og passord før kvar commit. Ikkje lim hemmelegheiter inn i commit-meldingar, PR-ar eller issues. Ikkje set inn innhald frå ekstern kjelde med `innerHTML`, `eval` eller `document.write` utan escaping.
-- Repoet er offentleg. Secret scanning og push protection er av i GitHub (sjekka 2026-12-14). Eigaren bør skru dei på (Settings, Code security). Ikkje endre GitHub-innstillingar frå Claude
+- Repoet er offentleg. Secret scanning og push protection er av i GitHub (sjekka 2026-12-28). Eigaren bør skru dei på (Settings, Code security). Ikkje endre GitHub-innstillingar frå Claude
 - Bruk `textContent` og ikkje `innerHTML` for alt som kjem frå kalender-URL-en, inkludert feilmeldingar. `innstillingar.html` set i dag `error.message` inn med `innerHTML` i testresultatet (linje 431), og bør rettast når fila uansett blir endra. `index.html` brukar `innerHTML` berre på klokkeslett me sjølve formaterer (linje 698)
 - Kalender-URL-en skal aldri stå i repoet, i `CORS_FEILSØKING.md`, i eksempel eller i commit-meldingar (berre `...` som plassholdar). Heile repoet er offentleg på GitHub Pages, òg CLAUDE.md og README.md
 - Sidene lastar Google Fonts frå `fonts.googleapis.com`. Ikkje legg til fleire eksterne ressursar utan å vurdere personvern
